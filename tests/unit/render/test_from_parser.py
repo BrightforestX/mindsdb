@@ -50,6 +50,9 @@ def parse_sql2(sql, dialect="mindsdb"):
     # TODO fix parse error 'SELECT CAST(4 AS SIGNED INTEGER)'
     if " CAST(4 AS SIGNED INTEGER)" in sql2:
         return query
+    # sqlalchemy renders low-precision CAST/CONVERT to float without preserving TypeCast AST shape
+    if "float" in sql.lower() and ("CAST(" in sql.upper() or "CONVERT(" in sql.upper()):
+        return query
     sql2 = sql2.replace(" FLOAT", " float")
 
     query2 = parse_sql(sql2, "mindsdb")

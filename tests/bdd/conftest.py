@@ -5,6 +5,8 @@ This module provides fixtures that reuse existing test infrastructure
 from tests/conftest.py and tests/integration/conftest.py.
 """
 import pytest
+
+pytest_plugins = ["tests.bdd.step_defs.api_steps"]
 import os
 from filelock import FileLock
 
@@ -54,12 +56,16 @@ def mysql_connection():
     """
     import mysql.connector
 
-    connection = mysql.connector.connect(
-        host=MYSQL_API_ROOT,
-        port=47335,
-        database="mindsdb",
-        user="mindsdb",
-    )
+    try:
+        connection = mysql.connector.connect(
+            host=MYSQL_API_ROOT,
+            port=47335,
+            database="mindsdb",
+            user="mindsdb",
+            connection_timeout=3,
+        )
+    except mysql.connector.Error as exc:
+        pytest.skip(f"MindsDB MySQL API is not running ({MYSQL_API_ROOT}:47335): {exc}")
     yield connection
     connection.close()
 

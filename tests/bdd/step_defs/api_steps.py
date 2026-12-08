@@ -56,6 +56,7 @@ def mysql_connection_binary(bdd_context):
     bdd_context["test_data"]["use_binary"] = True
 
 
+@when(parsers.parse('I execute the query "{query}"'))
 @given(parsers.parse('I execute the query "{query}"'))
 def execute_query(bdd_context, query):
     """Execute a SQL query."""

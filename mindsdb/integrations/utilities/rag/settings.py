@@ -794,38 +794,17 @@ class RAGPipelineModel(BaseModel):
     vector_store_config: VectorStoreConfig = Field(
         default_factory=VectorStoreConfig, description="Vector store configuration"
     )
+
+    llm: Optional[BaseChatModel] = Field(default=None, description="Language model")
+    llm_model_name: str = Field(default=DEFAULT_LLM_MODEL, description="Language model name")
+    llm_provider: Optional[str] = Field(default=None, description="Language model provider")
     vector_store: VectorStore = Field(
         default_factory=lambda: vector_store_map[VectorStoreConfig().vector_store_type],
         description="Vector store",
     )
-    db_connection_string: Optional[str] = Field(
-        default=None,
-        description="Database connection string"
-    )
+    db_connection_string: Optional[str] = Field(default=None, description="Database connection string")
     metadata_config: Optional[MetadataConfig] = Field(
-        default=None,
-        description="Configuration for metadata to be used for retrieval"
-    )
-    table_name: str = Field(default=DEFAULT_TEST_TABLE_NAME, description="Table name")
-    embedding_model: Optional[Embeddings] = Field(
-        default=None,
-        description="Embedding model"
-    )
-    rag_prompt_template: str = Field(
-        default=DEFAULT_RAG_PROMPT_TEMPLATE,
-        description="RAG prompt template"
-    )
-    retriever_prompt_template: Optional[Union[str, dict]] = Field(
-        default=None,
-        description="Retriever prompt template"
-    )
-    retriever_type: RetrieverType = Field(
-        default=RetrieverType.VECTOR_STORE,
-        description="Retriever type"
-    )
-    search_type: SearchType = Field(
-        default=SearchType.SIMILARITY,
-        description="Type of search to perform"
+        default=None, description="Configuration for metadata to be used for retrieval"
     )
     table_name: str = Field(default=DEFAULT_TEST_TABLE_NAME, description="Table name")
     embedding_model: Optional[Embeddings] = Field(default=None, description="Embedding model")

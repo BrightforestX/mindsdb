@@ -32,8 +32,9 @@ ignore = [
 "mindsdb/integrations/handlers/lightwood_handler/tests/test_lightwood_handler.py" = ["E402"]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
 # pytest-bdd-ng configuration
 bdd_features_base_dir = "tests/bdd/features"
-bdd_steps_base_dir = "tests/bdd/step_defs"
 # JSON report for roadmap generation
 addopts = "--json-report --json-report-file=reports/pytest-bdd-report.json"

@@ -33,12 +33,6 @@ class BehaveBaseStuff(BaseStuff):
             raise
 
 
-def before_scenario(context, scenario):
-    """Initialize context before each scenario."""
-    context.test_data = {}
-    context.bdd_stuff = None
-
-
 @given("MindsDB MySQL API is running")
 def step_mindsdb_mysql_api_running(context):
     """Verify MindsDB MySQL API is accessible."""
@@ -49,12 +43,16 @@ def step_mindsdb_mysql_api_running(context):
 @given("I have a MySQL connection to MindsDB")
 def step_mysql_connection(context):
     """Create and store MySQL connection in context."""
-    context.mysql_connection = mysql.connector.connect(
-        host=MYSQL_API_ROOT,
-        port=47335,
-        database="mindsdb",
-        user="mindsdb",
-    )
+    try:
+        context.mysql_connection = mysql.connector.connect(
+            host=MYSQL_API_ROOT,
+            port=47335,
+            database="mindsdb",
+            user="mindsdb",
+            connection_timeout=3,
+        )
+    except mysql.connector.Error as exc:
+        context.scenario.skip(f"MindsDB MySQL API is not running ({MYSQL_API_ROOT}:47335): {exc}")
     context.test_data["mysql_connection"] = context.mysql_connection
 
 
@@ -66,6 +64,7 @@ def step_mysql_connection_binary(context):
     context.test_data["use_binary"] = True
 
 
+@when('I execute the query "{query}"')
 @given('I execute the query "{query}"')
 def step_execute_query(context, query):
     """Execute a SQL query."""

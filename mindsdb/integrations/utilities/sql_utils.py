@@ -59,6 +59,24 @@ class FilterCondition:
             )
         """
 
+    @staticmethod
+    def get_values_for_column(parsed_conditions: dict, column: str):
+        """Return the first parsed value for a column, or None if absent or empty."""
+        values = parsed_conditions.get(column)
+        if not values:
+            return None
+        return values[0]
+
+
+def parse_conditions(conditions: list) -> dict:
+    """Group filter conditions by column (values accumulated in list order)."""
+    parsed = {}
+    for condition in conditions:
+        if condition.column not in parsed:
+            parsed[condition.column] = []
+        parsed[condition.column].append(condition.value)
+    return parsed
+
 
 class KeywordSearchArgs:
     def __init__(self, column: str, query: str):

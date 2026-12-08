@@ -30,6 +30,7 @@ MindsDB.egg-info/*
 /build
 train_finetune.lock
 parser_tests
+mindsdb/config.json
 
 # Autokeras generated files
 auto_model

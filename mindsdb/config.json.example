@@ -1,0 +1,21 @@
+{
+  "api": {
+    "http": {
+      "host": "127.0.0.1",
+      "port": 47334
+    },
+    "mysql": {
+      "host": "127.0.0.1",
+      "port": 47335
+    }
+  },
+  "paths": {
+    "root": "~/.mindsdb/var"
+  },
+  "logs": {
+    "level": {
+      "console": "INFO",
+      "file": "DEBUG"
+    }
+  }
+}

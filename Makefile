@@ -141,17 +141,17 @@ bdd_coverage:
 behave_tests:
 	@echo "--- Running Behave Tests ---"
 	mkdir -p reports
-	behave
+	behave -f html -o reports/behave.html
 
 behave_tests_slow:
 	@echo "--- Running Behave Tests (Slow) ---"
 	mkdir -p reports
-	behave --tags=@slow
+	behave --tags=@slow -f html -o reports/behave.html
 
 behave_tests_debug:
 	@echo "--- Running Behave Tests (Debug) ---"
 	mkdir -p reports
-	behave --verbose
+	behave --verbose -f html -o reports/behave.html
 
 behave_tests_tags:
 	@echo "--- Running Behave Tests with Tags ---"
@@ -160,6 +160,6 @@ behave_tests_tags:
 		exit 1; \
 	fi
 	mkdir -p reports
-	behave --tags=$(TAGS)
+	behave --tags=$(TAGS) -f html -o reports/behave.html
 
 .PHONY: install_mindsdb install_handler precommit format run_mindsdb check build_docker run_docker run_docker_custom stop_docker_custom logs_docker_custom rebuild_docker_custom integration_tests integration_tests_slow integration_tests_debug datasource_integration_tests datasource_integration_tests_debug unit_tests unit_tests_slow unit_tests_debug bdd_tests bdd_tests_slow bdd_tests_debug bdd_coverage behave_tests behave_tests_slow behave_tests_debug behave_tests_tags
